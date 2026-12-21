@@ -523,7 +523,7 @@ h3{font-size:13px;margin:12px 0 2px;color:${acc}}.mu{color:#64748b;margin:6px 0}
 .ft{margin-top:18px;color:#94a3b8;font-size:10.5px;text-align:center}
 </style></head><body>
 <div class="hd"><div><h1>Staff Report${multi?' · All Staff':''}</h1></div><div class="t">Period: ${fd(o.from)} – ${fd(o.to)}<br>Generated: ${new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</div></div>
-${sum}${R.map(blk).join('')}<div class="ft">Profile Vault</div></body></html>`}
+${sum}${R.map(blk).join('')}<div class="ft">This App was developed by Gobinda</div></body></html>`}
 function printHTML(html){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);let done=0;
   const go=()=>{if(done)return;done=1;const w=f.contentWindow;w.onafterprint=()=>setTimeout(()=>f.remove(),500);(w.document.fonts?w.document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{w.focus();w.print()},250))};
   f.onload=()=>setTimeout(go,400);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(go,3500)}
